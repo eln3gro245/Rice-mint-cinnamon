@@ -3,9 +3,9 @@
 # Definimos 3 variable que no serviran luego
 
 # La separacion entre ventanas y otros coliciones
-gap=12
+gap=6
 # Para calcular la distancia entre el panel de arriba con el de la ventana
-top_offset=36
+top_offset=14
 # Para calcular lo mismo pero abajo
 bottom_offset=0
 
@@ -46,6 +46,12 @@ case "$1" in
         Y=$((top_offset + gap))
         X=$((gap + W + gap))
         ;;
+    center)
+        W=$((usable_W - 120 * 2))
+        H=$((usable_H - 80 * 2))
+        Y=$((top_offset + gap + (usable_H - H) / 2))
+        X=$((gap + (usable_W - W) / 2))
+        ;;
     full)
         X=$gap
         Y=$((top_offset + gap))
@@ -53,10 +59,11 @@ case "$1" in
         W=$usable_W
         ;;
     *)
-        echo "Uso: $0 {left|right|full}"
+        echo "Opciones: $0 {left|right|full}"
         exit 1
         ;;
     esac
 
 echo "ID=$ID_window HEX=$ID_hexa -> X=$X Y=$Y W=$W H=$H"
+sleep 0.2
 xdotool windowmove "$ID_window" "$X" "$Y" windowsize "$ID_window" "$W" "$H"
